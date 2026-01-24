@@ -14,8 +14,8 @@ bool isRunning = true; // flag to control the clock loop
 printf("Digital Clock\n");
 
 while(isRunning) {
-    time(&rawtime); // get current time
-    pTime = localtime(&rawtime); // convert to local time structure
+    time(&rawtime); // get current time, writing to rawtime
+    pTime = localtime(&rawtime); // convert to local time structure using localtime function, which returns a pointer to tm struct
 
     // Clear the console (works on Unix-like systems)
     system("clear");

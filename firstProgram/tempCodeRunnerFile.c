@@ -1,42 +1,30 @@
 #include <stdio.h>
+#include <time.h>
+#include <unistd.h>
+#include <stdlib.h>g
 #include <stdbool.h>
+#include <string.h>
 
-int main() {
+int main(){
 
-    char choice = '\0';
-    float price = 10.00;
-    bool isStudent = '\0'; // 10% discount
-    bool isSenior = '\0'; // 20% discount
-    
-    printf("Are you a student? \n");
-    scanf(" %c", &choice);
-    if(choice == 'Y' || choice == 'y') {
-        isStudent = true;
-    } else {
-        isStudent = false;
-    }
-    printf("Are you a senior? \n");
-    scanf(" %c", &choice);
-    if(choice == 'Y' || choice == 'y') {
-        isSenior = true;
-    } else {
-        isSenior = false;
-    }
-    
-    printf("Original price: %.2f\n", price);
+time_t rawtime = 0; // variable to hold time value
+struct tm * pTime = NULL; // pointer to tm struct to hold broken-down time
+bool isRunning = true; // flag to control the clock loop
 
-    if(isStudent){
-        if(isSenior){
-            price = price * 0.7; // 30% discount
-            printf("You get a special discount! and pay %.2f\n", price);
-        } else {
-            price = price * 0.9; // 10% discount
-            printf("You get a student discount! and pay %.2f\n", price);
-        }
-    }
-    if(isSenior && !isStudent){
-        price = price * 0.8; // 20% discount
-        printf("You get a senior discount! and pay %.2f\n", price);
-    }
+printf("Digital Clock\n");
 
+while(isRunning) {
+    time(&rawtime); // get current time
+    pTime = localtime(&rawtime); // convert to local time structure
+
+    // Clear the console (works on Unix-like systems)
+    system("clear");
+
+    // Print the time in HH:MM:SS format
+    printf("%02d:%02d:%02d\n", pTime->tm_hour, pTime->tm_min, pTime->tm_sec); // dereference pointer to get hour, min, sec
+
+    sleep(1); // wait for 1 second
+}
+
+return 0;
 }
