@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <time.h>
 #include <unistd.h>
-#include <stdlib.h>g
+#include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
 
@@ -22,7 +22,7 @@ while(isRunning) {
 
     // Print the time in HH:MM:SS format
     printf("%02d:%02d:%02d\n", pTime->tm_hour, pTime->tm_min, pTime->tm_sec); // dereference pointer to get hour, min, sec
-
+                                                                            // The arrow allow us to access members of the struct via pointer
     sleep(1); // wait for 1 second
 }
 
